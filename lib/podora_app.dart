@@ -5,6 +5,6 @@ class PodoraApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(title: 'Podora', debugShowCheckedModeBanner: false);
+    return const MaterialApp(title: 'Podora', debugShowCheckedModeBanner: false);
   }
 }
