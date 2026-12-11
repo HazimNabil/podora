@@ -40,6 +40,7 @@ dependencies:
   easy_localization: ^3.0.8
   flutter_native_splash: ^2.4.8
   auto_route: ^11.2.0
+  flutter_svg: ^2.5.1
 
 dev_dependencies:
   flutter_test:
