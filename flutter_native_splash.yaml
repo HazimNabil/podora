@@ -1,0 +1,10 @@
+flutter_native_splash:
+  background_image: assets/images/splash.png
+  background_image_dark: assets/images/splash_dark.png
+  android_12:
+    color: "#F7F9FB"
+    color_dark: "#101415"
+    image: assets/images/splash_logo.png
+    image_dark: assets/images/splash_logo_dark.png
+    branding: assets/images/splash_branding.png
+    branding_dark: assets/images/splash_branding_dark.png
