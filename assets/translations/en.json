@@ -1,1 +1,23 @@
-{}
+{
+  "app": {
+    "name": "Podora"
+  },
+  "onboarding": {
+    "skip": "Skip",
+    "next": "Next",
+    "getStarted": "Get Started",
+    "stepBadge": "Step {step} of {total}",
+    "step1": {
+      "title": "Follow your curiosity",
+      "subtitle": "Meet fresh voices in culture, wellbeing, and tech.\nA new perspective for every kind of day."
+    },
+    "step2": {
+      "title": "Keep a good story close",
+      "subtitle": "Save the episodes that spark your curiosity.\nYour next walk or coffee break is covered."
+    },
+    "step3": {
+      "title": "Great stories. Any signal.",
+      "subtitle": "Download your favorites and head out.\nListen offline, at a pace that feels like you."
+    }
+  }
+}
