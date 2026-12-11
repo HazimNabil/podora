@@ -1,4 +1,4 @@
-abstract final class AppAssetsIcons {
+abstract final class AppAssets {
   static const _iconsPath = 'assets/icons';
   static const arrowBack = '$_iconsPath/arrow_back.svg';
   static const arrowForward = '$_iconsPath/arrow_forward.svg';
