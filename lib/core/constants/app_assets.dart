@@ -1,5 +1,9 @@
 abstract final class AppAssets {
   static const _iconsPath = 'assets/icons';
+  static const _imagesPath = 'assets/images';
+  static const onboardingStep1 = '$_imagesPath/onboarding_step1.webp';
+  static const onboardingStep2 = '$_imagesPath/onboarding_step2.webp';
+  static const onboardingStep3 = '$_imagesPath/onboarding_step3.webp';
   static const arrowBack = '$_iconsPath/arrow_back.svg';
   static const arrowForward = '$_iconsPath/arrow_forward.svg';
   static const bookmark = '$_iconsPath/bookmark.svg';
