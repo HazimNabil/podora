@@ -4,7 +4,9 @@ import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/constants/app_assets.dart';
+import 'package:podora/core/constants/cache_keys.dart';
 import 'package:podora/core/router/app_router.dart';
+import 'package:podora/core/utils/cache_helper.dart';
 import 'package:podora/core/widgets/custom_button.dart';
 import 'package:podora/features/onboarding/presentation/views/widgets/dot_indicator.dart';
 import 'package:podora/features/onboarding/presentation/views/widgets/onboarding_header.dart';
@@ -34,7 +36,7 @@ class OnboardingScreen extends HookWidget {
                     duration: const Duration(milliseconds: 300),
                     curve: Curves.easeInOut,
                   ),
-                  onSkip: () => context.replaceRoute(const SignInRoute()),
+                  onSkip: () => _navigateToSignIn(context),
                 ),
               ),
               const Spacer(),
@@ -73,6 +75,11 @@ class OnboardingScreen extends HookWidget {
     );
   }
 
+  void _navigateToSignIn(BuildContext context) {
+    context.replaceRoute(const SignInRoute());
+    CacheHelper.setData(CacheKeys.hasSeenOnboarding, true);
+  }
+
   void _handleOnboardingAction(
     int page,
     PageController pageController,
@@ -84,7 +91,7 @@ class OnboardingScreen extends HookWidget {
         curve: Curves.easeInOut,
       );
     } else {
-      context.replaceRoute(const SignInRoute());
+      _navigateToSignIn(context);
     }
   }
 }
