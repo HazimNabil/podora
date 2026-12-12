@@ -1,9 +1,10 @@
-import 'package:auto_route/annotations.dart';
+import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/constants/app_assets.dart';
+import 'package:podora/core/router/app_router.dart';
 import 'package:podora/core/widgets/custom_button.dart';
 import 'package:podora/features/onboarding/presentation/views/widgets/dot_indicator.dart';
 import 'package:podora/features/onboarding/presentation/views/widgets/onboarding_header.dart';
@@ -29,11 +30,11 @@ class OnboardingScreen extends HookWidget {
                 valueListenable: currentPage,
                 builder: (_, page, _) => OnboardingHeader(
                   pageNumber: page,
-                  onSkip: () => pageController.animateToPage(
-                    2,
+                  onBack: () => pageController.previousPage(
                     duration: const Duration(milliseconds: 300),
                     curve: Curves.easeInOut,
                   ),
+                  onSkip: () => context.replaceRoute(const SignInRoute()),
                 ),
               ),
               const Spacer(),
@@ -54,14 +55,8 @@ class OnboardingScreen extends HookWidget {
                 valueListenable: currentPage,
                 builder: (_, page, _) {
                   return CustomButton(
-                    onPressed: () {
-                      if (page < 2) {
-                        pageController.nextPage(
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeInOut,
-                        );
-                      }
-                    },
+                    onPressed: () =>
+                        _handleOnboardingAction(page, pageController, context),
                     text: page == 2
                         ? 'onboarding.getStarted'.tr()
                         : 'onboarding.next'.tr(),
@@ -76,5 +71,20 @@ class OnboardingScreen extends HookWidget {
         ),
       ),
     );
+  }
+
+  void _handleOnboardingAction(
+    int page,
+    PageController pageController,
+    BuildContext context,
+  ) {
+    if (page < 2) {
+      pageController.nextPage(
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOut,
+      );
+    } else {
+      context.replaceRoute(const SignInRoute());
+    }
   }
 }

@@ -5,7 +5,9 @@ import 'package:podora/core/constants/app_assets.dart';
 import 'package:podora/core/utils/extensions.dart';
 
 class CustomBackButton extends StatelessWidget {
-  const new({super.key});
+  final VoidCallback onPressed;
+  
+  const CustomBackButton({super.key, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {
@@ -17,14 +19,17 @@ class CustomBackButton extends StatelessWidget {
         color: context.cardColor,
         border: .all(color: context.borderColor),
       ),
-      child: SvgPicture.asset(
-        context.locale.languageCode == 'ar'
-            ? AppAssets.arrowForward
-            : AppAssets.arrowBack,
-        height: 18,
-        width: 18,
-        fit: .scaleDown,
-        colorFilter: .mode(context.primaryTextColor, .srcIn),
+      child: IconButton(
+        onPressed: onPressed,
+        icon: SvgPicture.asset(
+          context.locale.languageCode == 'ar'
+              ? AppAssets.arrowForward
+              : AppAssets.arrowBack,
+          height: 18,
+          width: 18,
+          fit: .scaleDown,
+          colorFilter: .mode(context.primaryTextColor, .srcIn),
+        ),
       ),
     );
   }
