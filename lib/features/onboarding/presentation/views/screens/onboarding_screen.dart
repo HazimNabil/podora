@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
-import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/constants/app_assets.dart';
 import 'package:podora/core/constants/cache_keys.dart';
@@ -41,7 +40,7 @@ class OnboardingScreen extends HookWidget {
               ),
               const Spacer(),
               SizedBox(
-                height: context.h(402),
+                height: 380,
                 child: OnboardingPageView(
                   pageController: pageController,
                   onPageChanged: (page) => currentPage.value = page,
