@@ -29,7 +29,9 @@ class OnboardingPage extends StatelessWidget {
             borderRadius: .circular(48),
           ),
           child: Text(
-            'onboarding.stepBadge'.tr(namedArgs: {'step': '${_pageNumber + 1}'}),
+            'onboarding.stepBadge'.tr(
+              namedArgs: {'step': '${_pageNumber + 1}'},
+            ),
             style: AppTextStyles.medium11(context)
                 .copyWith(color: context.onSecondaryContainerColor),
           ),

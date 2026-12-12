@@ -1,5 +1,6 @@
 import 'package:auto_route/annotations.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/constants/app_assets.dart';
@@ -9,11 +10,14 @@ import 'package:podora/features/onboarding/presentation/views/widgets/onboarding
 import 'package:podora/features/onboarding/presentation/views/widgets/onboarding_page_view.dart';
 
 @RoutePage()
-class OnboardingScreen extends StatelessWidget {
+class OnboardingScreen extends HookWidget {
   const OnboardingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final pageController = usePageController();
+    final currentPage = useValueNotifier(0);
+
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -21,21 +25,51 @@ class OnboardingScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .center,
             children: [
-              const OnboardingHeader(pageNumber: 0),
+              ValueListenableBuilder(
+                valueListenable: currentPage,
+                builder: (_, page, _) => OnboardingHeader(
+                  pageNumber: page,
+                  onSkip: () => pageController.animateToPage(
+                    2,
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                  ),
+                ),
+              ),
               const Spacer(),
               SizedBox(
                 height: context.h(402),
-                child: const OnboardingPageView(),
+                child: OnboardingPageView(
+                  pageController: pageController,
+                  onPageChanged: (page) => currentPage.value = page,
+                ),
               ),
               const SizedBox(height: 24),
-              const DotIndicator(pageNumber: 0),
+              ValueListenableBuilder(
+                valueListenable: currentPage,
+                builder: (_, page, _) => DotIndicator(pageNumber: page),
+              ),
               const Spacer(),
-              CustomButton(
-                onPressed: () {},
-                text: 'onboarding.next'.tr(),
-                icon: context.locale.languageCode == 'ar'
-                    ? AppAssets.arrowBack
-                    : AppAssets.arrowForward,
+              ValueListenableBuilder(
+                valueListenable: currentPage,
+                builder: (_, page, _) {
+                  return CustomButton(
+                    onPressed: () {
+                      if (page < 2) {
+                        pageController.nextPage(
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeInOut,
+                        );
+                      }
+                    },
+                    text: page == 2
+                        ? 'onboarding.getStarted'.tr()
+                        : 'onboarding.next'.tr(),
+                    icon: context.locale.languageCode == 'ar'
+                        ? AppAssets.arrowBack
+                        : AppAssets.arrowForward,
+                  );
+                },
               ),
             ],
           ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/constants/app_assets.dart';
@@ -17,7 +18,9 @@ class CustomBackButton extends StatelessWidget {
         border: .all(color: context.borderColor),
       ),
       child: SvgPicture.asset(
-        AppAssets.arrowBack,
+        context.locale.languageCode == 'ar'
+            ? AppAssets.arrowForward
+            : AppAssets.arrowBack,
         height: 18,
         width: 18,
         fit: .scaleDown,

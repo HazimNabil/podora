@@ -7,8 +7,9 @@ import 'package:podora/core/widgets/custom_back_button.dart';
 
 class OnboardingHeader extends StatelessWidget {
   final int _pageNumber;
+  final VoidCallback _onSkip;
 
-  const new({super.key, required this._pageNumber});
+  const new({super.key, required this._pageNumber, required this._onSkip});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +18,7 @@ class OnboardingHeader extends StatelessWidget {
         _pageNumber == 0 ? const AppLogo() : const CustomBackButton(),
         const Spacer(),
         TextButton(
-          onPressed: () {},
+          onPressed: _onSkip,
           child: Text(
             'onboarding.skip'.tr(),
             style: AppTextStyles.semiBold14(context)
