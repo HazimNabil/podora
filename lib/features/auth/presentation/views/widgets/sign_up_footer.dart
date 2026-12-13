@@ -1,19 +1,19 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:podora/core/router/app_router.dart';
 import 'package:podora/core/theme/app_text_styles.dart';
 import 'package:podora/core/utils/extensions.dart';
 
 class SignUpFooter extends HookWidget {
-  final VoidCallback onSignInTap;
-
-  const new({super.key, required this.onSignInTap});
+  const new({super.key});
 
   @override
   Widget build(BuildContext context) {
     final recognizer = useMemoized(
-      () => TapGestureRecognizer()..onTap = onSignInTap,
+      () => TapGestureRecognizer()..onTap = () => _onSignInTap(context),
     );
     useEffect(() => recognizer.dispose, [recognizer]);
 
@@ -35,5 +35,13 @@ class SignUpFooter extends HookWidget {
       ),
       textAlign: .center,
     );
+  }
+
+  void _onSignInTap(BuildContext context) {
+    if (context.router.canPop()) {
+      context.router.pop();
+    } else {
+      context.replaceRoute(const SignInRoute());
+    }
   }
 }
