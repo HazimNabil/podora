@@ -33,9 +33,13 @@ class GoogleSignInButton extends StatelessWidget {
               width: context.sp(18),
               height: context.sp(18),
             ),
-            Text(
-              'auth.continueWithGoogle'.tr(),
-              style: AppTextStyles.semiBold14(context),
+            Flexible(
+              child: Text(
+                'auth.continueWithGoogle'.tr(),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppTextStyles.semiBold14(context),
+              ),
             ),
           ],
         ),
