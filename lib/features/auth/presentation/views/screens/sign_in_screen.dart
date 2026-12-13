@@ -16,16 +16,14 @@ class SignInScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      resizeToAvoidBottomInset: true,
       body: SafeArea(
-        child: CustomScrollView(
-          slivers: [
-            SliverFillRemaining(
-              hasScrollBody: false,
-              child: Padding(
-                padding: .symmetric(
-                  horizontal: context.w(20),
-                  vertical: context.h(24),
-                ),
+        child: Padding(
+          padding: const .symmetric(horizontal: 20, vertical: 24),
+          child: CustomScrollView(
+            slivers: [
+              SliverFillRemaining(
+                hasScrollBody: false,
                 child: Column(
                   crossAxisAlignment: .start,
                   children: [
@@ -51,8 +49,8 @@ class SignInScreen extends StatelessWidget {
                   ],
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
