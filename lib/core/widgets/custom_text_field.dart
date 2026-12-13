@@ -68,29 +68,19 @@ class CustomTextField extends HookWidget {
                 onPressed: () =>
                     isPasswordVisible.value = !isPasswordVisible.value,
                 padding: EdgeInsets.zero,
-                constraints: .tightFor(
-                  width: context.sp(24),
-                  height: context.sp(24),
-                ),
                 icon: SvgPicture.asset(
                   AppAssets.visibility,
-                  width: context.sp(18),
-                  height: context.sp(18),
+                  width: 14,
+                  height: 14,
                   colorFilter: .mode(
                     isPasswordVisible.value
                         ? context.primaryColor
-                        : context.secondaryTextColor,
+                        : context.primaryTextColor.withAlpha(140),
                     .srcIn,
                   ),
                 ),
               )
             : null,
-        suffixIconConstraints: BoxConstraints(
-          minWidth: 0,
-          minHeight: 0,
-          maxWidth: context.sp(32),
-          maxHeight: context.sp(32),
-        ),
       ),
     );
   }
