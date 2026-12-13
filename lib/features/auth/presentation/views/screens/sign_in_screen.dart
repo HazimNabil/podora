@@ -4,7 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/theme/app_text_styles.dart';
 import 'package:podora/core/widgets/app_logo.dart';
-import 'package:podora/features/auth/presentation/views/widgets/google_sign_in_button.dart';
+import 'package:podora/features/auth/presentation/views/widgets/google_auth_button.dart';
 import 'package:podora/features/auth/presentation/views/widgets/or_divider.dart';
 import 'package:podora/features/auth/presentation/views/widgets/sign_in_footer.dart';
 import 'package:podora/features/auth/presentation/views/widgets/sign_in_form.dart';
@@ -43,7 +43,7 @@ class SignInScreen extends StatelessWidget {
                     SizedBox(height: context.h(24)),
                     const OrDivider(),
                     SizedBox(height: context.h(24)),
-                    const GoogleSignInButton(),
+                    const GoogleAuthButton(labelKey: 'auth.continueWithGoogle'),
                     const Spacer(),
                     const Center(child: SignInFooter()),
                   ],

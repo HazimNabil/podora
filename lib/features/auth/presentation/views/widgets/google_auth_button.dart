@@ -6,8 +6,10 @@ import 'package:podora/core/constants/app_assets.dart';
 import 'package:podora/core/theme/app_text_styles.dart';
 import 'package:podora/core/utils/extensions.dart';
 
-class GoogleSignInButton extends StatelessWidget {
-  const new({super.key});
+class GoogleAuthButton extends StatelessWidget {
+  final String _labelKey;
+
+  const new({super.key, required this._labelKey});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +37,7 @@ class GoogleSignInButton extends StatelessWidget {
             ),
             Flexible(
               child: Text(
-                'auth.continueWithGoogle'.tr(),
+                _labelKey.tr(),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTextStyles.semiBold14(context),
