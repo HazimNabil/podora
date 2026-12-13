@@ -17,7 +17,10 @@ class PodoraApp extends StatelessWidget {
       autoRebuild: false,
       child: MaterialApp.router(
         debugShowCheckedModeBanner: false,
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: [
+          ...context.localizationDelegates,
+          ...GlobalMaterialLocalizations.delegates,
+        ],
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         theme: AppTheme.light,
