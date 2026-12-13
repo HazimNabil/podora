@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "226286622636",
+    "project_id": "podora-mobile-app",
+    "storage_bucket": "podora-mobile-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:226286622636:android:08b8592139ffec71744c09",
+        "android_client_info": {
+          "package_name": "com.example.podora"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBEMKuylqoN1dYV_vOaS8ubeZwrjG4eOH0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
