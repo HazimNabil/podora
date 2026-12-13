@@ -2,6 +2,25 @@
   "app": {
     "name": "بودورا"
   },
+  "auth": {
+    "welcomeBack": "مرحبًا بعودتك",
+    "welcomeBackSubtitle": "تابع من حيث توقفت آخر استماع رائع.",
+    "email": "البريد الإلكتروني",
+    "emailHint": "name@example.com",
+    "password": "كلمة المرور",
+    "passwordHint": "أدخل كلمة المرور",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "signIn": "تسجيل الدخول",
+    "or": "أو",
+    "continueWithGoogle": "المتابعة باستخدام Google",
+    "newToPodora": "جديد في بودورا؟",
+    "createAccount": "إنشاء حساب",
+    "validation": {
+      "emailRequired": "البريد الإلكتروني مطلوب",
+      "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا",
+      "passwordRequired": "كلمة المرور مطلوبة"
+    }
+  },
   "onboarding": {
     "skip": "تخطي",
     "next": "التالي",

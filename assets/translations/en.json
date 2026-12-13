@@ -2,6 +2,25 @@
   "app": {
     "name": "Podora"
   },
+  "auth": {
+    "welcomeBack": "Welcome back",
+    "welcomeBackSubtitle": "Pick up where your last great listen left off.",
+    "email": "Email",
+    "emailHint": "name@example.com",
+    "password": "Password",
+    "passwordHint": "Your password",
+    "forgotPassword": "Forgot password?",
+    "signIn": "Sign In",
+    "or": "or",
+    "continueWithGoogle": "Continue with Google",
+    "newToPodora": "New to Podora?",
+    "createAccount": "Create an account",
+    "validation": {
+      "emailRequired": "Email is required",
+      "emailInvalid": "Enter a valid email address",
+      "passwordRequired": "Password is required"
+    }
+  },
   "onboarding": {
     "skip": "Skip",
     "next": "Next",
