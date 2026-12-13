@@ -15,10 +15,24 @@
     "continueWithGoogle": "المتابعة باستخدام Google",
     "newToPodora": "جديد في بودورا؟",
     "createAccount": "إنشاء حساب",
+    "signUpTitle": "إنشاء حساب",
+    "signUpSubtitle": "اعثر على أصدقائك. اترك مساحة لاستماع رائع.",
+    "fullName": "الاسم الكامل",
+    "fullNameHint": "أدخل اسمك الكامل",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "confirmPasswordHint": "أعد إدخال كلمة المرور",
+    "newPasswordHint": "8 أحرف على الأقل",
+    "signUpWithGoogle": "التسجيل باستخدام Google",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟",
+    "signUp": "إنشاء حساب",
     "validation": {
       "emailRequired": "البريد الإلكتروني مطلوب",
       "emailInvalid": "أدخل بريدًا إلكترونيًا صالحًا",
-      "passwordRequired": "كلمة المرور مطلوبة"
+      "passwordRequired": "كلمة المرور مطلوبة",
+      "fullNameRequired": "الاسم الكامل مطلوب",
+      "passwordTooShort": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+      "confirmPasswordRequired": "يرجى تأكيد كلمة المرور",
+      "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين"
     }
   },
   "onboarding": {

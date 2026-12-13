@@ -15,10 +15,24 @@
     "continueWithGoogle": "Continue with Google",
     "newToPodora": "New to Podora?",
     "createAccount": "Create an account",
+    "signUpTitle": "Create account",
+    "signUpSubtitle": "Find your people. Make room for a great listen.",
+    "fullName": "Full Name",
+    "fullNameHint": "Your full name",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordHint": "Repeat your password",
+    "newPasswordHint": "At least 8 characters",
+    "signUpWithGoogle": "Sign up with Google",
+    "alreadyHaveAccount": "Already have an account?",
+    "signUp": "Sign Up",
     "validation": {
       "emailRequired": "Email is required",
       "emailInvalid": "Enter a valid email address",
-      "passwordRequired": "Password is required"
+      "passwordRequired": "Password is required",
+      "fullNameRequired": "Full name is required",
+      "passwordTooShort": "Password must be at least 8 characters",
+      "confirmPasswordRequired": "Please confirm your password",
+      "passwordsDoNotMatch": "Passwords do not match"
     }
   },
   "onboarding": {
