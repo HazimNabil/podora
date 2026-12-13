@@ -4,6 +4,7 @@ import 'package:flutter_screenutil_plus/flutter_screenutil_plus.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:podora/core/theme/app_text_styles.dart';
 import 'package:podora/core/utils/extensions.dart';
+import 'package:podora/core/utils/form_validators.dart';
 import 'package:podora/core/widgets/custom_button.dart';
 import 'package:podora/core/widgets/custom_labeled_text_field.dart';
 
@@ -26,7 +27,7 @@ class SignInForm extends HookWidget {
             label: 'auth.email'.tr(),
             hintText: 'auth.emailHint'.tr(),
             controller: emailController,
-            validator: _validateEmail,
+            validator: FormValidators.email,
             keyboardType: .emailAddress,
             textInputAction: .next,
             autofillHints: const [AutofillHints.email],
@@ -36,7 +37,7 @@ class SignInForm extends HookWidget {
             label: 'auth.password'.tr(),
             hintText: 'auth.passwordHint'.tr(),
             controller: passwordController,
-            validator: _validatePassword,
+            validator: FormValidators.password,
             isPassword: true,
             textInputAction: .done,
             autofillHints: const [AutofillHints.password],
@@ -64,22 +65,4 @@ class SignInForm extends HookWidget {
       ),
     );
   }
-}
-
-String? _validateEmail(String? value) {
-  final email = value?.trim() ?? '';
-  if (email.isEmpty) {
-    return 'auth.validation.emailRequired'.tr();
-  }
-  if (!RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(email)) {
-    return 'auth.validation.emailInvalid'.tr();
-  }
-  return null;
-}
-
-String? _validatePassword(String? value) {
-  if (value == null || value.isEmpty) {
-    return 'auth.validation.passwordRequired'.tr();
-  }
-  return null;
 }
